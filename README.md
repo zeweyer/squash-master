@@ -2,66 +2,46 @@
 
 **Squash Master** is a 2.5D squash game built with Python and Pygame.
 
-It combines continuous ball physics, squash-specific shot selection, a tactical
-rule-based opponent, solo practice, local multiplayer, scoring, and simplified
-LET/STROKE adjudication.
+The project aims to reproduce the basic rules, movement, shot selection, scoring, and tactical feel of squash in a lightweight playable game.
 
-> **Status:** Work in Progress · `v0.2.0-alpha`
+> **Status:** Work in Progress
 
 ## Game Modes
 
-- **VS AI** — Easy / Club / Advanced rule-based opponents.
-- **Solo Practice** — free rally, serve practice, and manual ball feeds.
-- **Local 2 Player** — two players on one keyboard.
+### VS AI
+Play against a rule-based squash opponent with three difficulty levels:
 
-## Technical Highlights
+- Easy
+- Club
+- Advanced
 
-### Shared ball physics
+The AI can recover toward the T, receive serves, select different shots, and react to court position.
 
-The ball is simulated in continuous 3D court coordinates. Vertical motion uses
-projectile dynamics,
+### Solo Practice
+Practice rallies, serves, and different types of shots without an opponent.
 
-\[
-z(t)=z_0+v_z t-rac{1}{2}gt^2,
-\]
+### Local 2 Player
+Two players can play on the same keyboard with squash scoring and basic interference rules.
 
-with explicit collisions against the front wall, side walls, back wall, and
-floor.
+## Features
 
-### Tactical AI
-
-The AI does more than chase the ball. It:
-
-- recovers toward the T;
-- holds a rear-court receiving position during the opponent's serve;
-- predicts short-horizon ball position;
-- positions for forehand/backhand contact;
-- uses straight drives as its percentage shot;
-- can choose cross-court, boast, drop, lob, and volley based on court state.
-
-### Refactored architecture
-
-Shared game systems are no longer copied into three separate scripts.
-
-```text
-squash_master/
-├── core/
-│   ├── config.py
-│   ├── runtime.py
-│   ├── rules.py
-│   └── match_base.py
-├── ai/
-│   └── tactical.py
-├── ui/
-│   └── shared.py
-├── launcher.py
-└── modes/
-    ├── solo.py
-    ├── vs_ai.py
-    └── local_2p.py
-```
-
-See [`docs/ARCHITECTURE.md`](docs/ARCHITECTURE.md) for details.
+- 2.5D squash court
+- Continuous ball physics
+- Black squash ball
+- Forehand and backhand hitting
+- Straight drive
+- Cross-court
+- Boast
+- Drop
+- Lob
+- Volley
+- Normal serve and lob serve
+- PAR 11 scoring
+- Simplified LET / STROKE system
+- Three AI difficulty levels
+- Chinese / English interface
+- Pause and settings menu
+- Local multiplayer
 
 ## Controls
 
@@ -79,7 +59,7 @@ See [`docs/ARCHITECTURE.md`](docs/ARCHITECTURE.md) for details.
 | Serve | `Space` |
 | Lob Serve | `Shift + Space` |
 
-Solo-only:
+Solo mode also supports:
 
 | Action | Key |
 |---|---|
@@ -100,35 +80,55 @@ Solo-only:
 
 ## Installation
 
+Python 3 is required.
+
+Clone the repository:
+
 ```bash
 git clone https://github.com/zeweyer/squash-master.git
 cd squash-master
+```
 
+Create a virtual environment:
+
+```bash
 python3 -m venv .venv
 source .venv/bin/activate
+```
 
+Install dependencies:
+
+```bash
 pip install -r requirements.txt
+```
+
+Run the game:
+
+```bash
 python main.py
 ```
 
-The UI supports **中文 / English**. Use the main-menu Settings page or the
-in-match pause menu (`Esc` / `P`) to switch languages. A local `settings.json`
-is created as needed and is intentionally ignored by Git.
+## Language
 
-## Tests
+The interface supports:
 
-The rules module is intentionally independent from Pygame:
+- 中文
+- English
 
-```bash
-python -m unittest discover -s tests
-```
+The language can be changed from the main menu or the in-game pause menu.
 
-## Current Limitations
+## Current Development
 
-- AI is rule-based rather than learned.
-- LET/STROKE is an automated gameplay approximation, not a complete referee model.
-- Player locomotion intentionally uses flat positional translation rather than full footwork animation.
-- Ball and shot parameters still need additional real-world tuning.
+Squash Master is still an early playable prototype.
+
+Current areas for improvement include:
+
+- AI positioning and tactical decision-making
+- More realistic squash movement
+- Ball behaviour and shot tuning
+- LET / STROKE adjudication
+- UI and visual polish
+- Codebase refactoring and shared game systems
 
 ## Built With
 
@@ -137,4 +137,4 @@ python -m unittest discover -s tests
 
 ## License
 
-See the repository `LICENSE` file if present.
+License information will be added in a future update.
