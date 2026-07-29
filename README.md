@@ -1,65 +1,140 @@
 # 壁球大师 / Squash Master
 
-A 2.5D squash game prototype built with Python and Pygame.
+**Squash Master** is a 2.5D squash game built with Python and Pygame.
 
-## Modes / 模式
-- VS AI / 人机对战
-- Solo / 单人练习
-- Local 2 Player / 本地双人
+The project aims to reproduce the basic rules, movement, shot selection, scoring, and tactical feel of squash in a lightweight playable game.
 
-## v18 changes
-- Unified court, player art, black squash ball, and HUD style across all modes.
-- Player locomotion is pure position translation: no running bob, jumping, sway, or tilt.
-- Forehand/backhand art changes only when a swing is triggered.
-- Global Chinese / English interface setting.
-- `Esc` or `P` opens an in-match pause menu.
-- Pause menu: Resume / Settings / Main Menu.
-- Language can also be changed from the main-menu Settings page.
-- Project renamed to **壁球大师 / Squash Master**.
+> **Status:** Work in Progress
 
-## Run
+## Game Modes
+
+### VS AI
+Play against a rule-based squash opponent with three difficulty levels:
+
+- Easy
+- Club
+- Advanced
+
+The AI can recover toward the T, receive serves, select different shots, and react to court position.
+
+### Solo Practice
+Practice rallies, serves, and different types of shots without an opponent.
+
+### Local 2 Player
+Two players can play on the same keyboard with squash scoring and basic interference rules.
+
+## Features
+
+- 2.5D squash court
+- Continuous ball physics
+- Black squash ball
+- Forehand and backhand hitting
+- Straight drive
+- Cross-court
+- Boast
+- Drop
+- Lob
+- Volley
+- Normal serve and lob serve
+- PAR 11 scoring
+- Simplified LET / STROKE system
+- Three AI difficulty levels
+- Chinese / English interface
+- Pause and settings menu
+- Local multiplayer
+
+## Controls
+
+### Player 1 / Solo
+
+| Action | Key |
+|---|---|
+| Move | `W A S D` |
+| Straight | `F` |
+| Cross-court | `Shift + F` |
+| Boast | `G` |
+| Drop | `R` |
+| Lob | `T` |
+| Volley | `V` |
+| Serve | `Space` |
+| Lob Serve | `Shift + Space` |
+
+Solo mode also supports:
+
+| Action | Key |
+|---|---|
+| Feed practice ball | `Enter` |
+| Reset session | `Backspace / Delete / F12` |
+
+### Player 2
+
+| Action | Key |
+|---|---|
+| Move | Arrow Keys |
+| Straight | `Enter` |
+| Cross-court | `Shift + Enter` |
+| Boast | `J` |
+| Drop | `K` |
+| Lob | `L` |
+| Volley | `;` |
+
+## Installation
+
+Python 3 is required.
+
+Clone the repository:
+
+```bash
+git clone https://github.com/zeweyer/squash-master.git
+cd squash-master
+```
+
+Create a virtual environment:
+
+```bash
+python3 -m venv .venv
+source .venv/bin/activate
+```
+
+Install dependencies:
+
+```bash
+pip install -r requirements.txt
+```
+
+Run the game:
+
 ```bash
 python main.py
 ```
 
-Reuse the existing Pygame environment if desired:
-```bash
-/Users/app/Downloads/squash_hit_lab_v6_tuned/.venv/bin/python main.py
-```
+## Language
 
+The interface supports:
 
-## Project name
+- 中文
+- English
 
-- 中文：**壁球大师**
-- English: **Squash Master**
+The language can be changed from the main menu or the in-game pause menu.
 
-The interface title follows the selected language.
+## Current Development
 
+Squash Master is still an early playable prototype.
 
-## v18.2 — Unified controls
+Current areas for improvement include:
 
-The human P1 control scheme is now identical in all three modes:
+- AI positioning and tactical decision-making
+- More realistic squash movement
+- Ball behaviour and shot tuning
+- LET / STROKE adjudication
+- UI and visual polish
+- Codebase refactoring and shared game systems
 
-- WASD — Move
-- F — Straight
-- Shift+F — Cross-court
-- G — Boast
-- R — Drop
-- T — Lob
-- V — Volley
-- Space — Normal serve
-- Shift+Space — Lob serve
+## Built With
 
-Solo-only:
-- Enter — Feed a practice ball
-- Backspace / Delete / F12 — Reset solo session
+- Python
+- Pygame
 
+## License
 
-## v18.3 — Main-menu return fix
-
-Fixed a macOS launcher issue where choosing **Main Menu / 返回主菜单**
-from the pause menu could close the entire application.
-
-The launcher window now remains alive in the background while a mode is
-running. Exiting a mode closes only that mode and returns focus to the
-existing Squash Master menu.
+License information will be added in a future update.
