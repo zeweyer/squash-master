@@ -1,47 +1,41 @@
 # 壁球大师 / Squash Master
 
-**Squash Master** is a 2.5D squash game built with Python and Pygame.
+A 2.5D squash game built with Python and Pygame, featuring ball physics, tactical AI, solo practice, and local multiplayer.
 
-The project aims to reproduce the basic rules, movement, shot selection, scoring, and tactical feel of squash in a lightweight playable game.
+> **Status:** Early playable alpha
 
-> **Status:** Work in Progress
+## Features
+
+- 2.5D squash court and ball physics
+- Solo practice
+- VS AI mode
+- Local two-player mode
+- Straight, cross-court, boast, drop, lob, and volley
+- Normal serve and lob serve
+- PAR 11 scoring
+- Simplified LET / STROKE system
+- Chinese / English interface
+- Pause and settings menu
 
 ## Game Modes
 
 ### VS AI
-Play against a rule-based squash opponent with three difficulty levels:
+
+Play against a rule-based tactical opponent with three difficulty levels:
 
 - Easy
 - Club
 - Advanced
 
-The AI can recover toward the T, receive serves, select different shots, and react to court position.
+The AI predicts short-term interception points, recovers toward the T, receives serves from the rear court, and selects shots according to court position.
 
 ### Solo Practice
-Practice rallies, serves, and different types of shots without an opponent.
+
+Practice rallies, serves, and individual shot types.
 
 ### Local 2 Player
-Two players can play on the same keyboard with squash scoring and basic interference rules.
 
-## Features
-
-- 2.5D squash court
-- Continuous ball physics
-- Black squash ball
-- Forehand and backhand hitting
-- Straight drive
-- Cross-court
-- Boast
-- Drop
-- Lob
-- Volley
-- Normal serve and lob serve
-- PAR 11 scoring
-- Simplified LET / STROKE system
-- Three AI difficulty levels
-- Chinese / English interface
-- Pause and settings menu
-- Local multiplayer
+Two players can play locally on the same keyboard.
 
 ## Controls
 
@@ -59,12 +53,12 @@ Two players can play on the same keyboard with squash scoring and basic interfer
 | Serve | `Space` |
 | Lob Serve | `Shift + Space` |
 
-Solo mode also supports:
+Solo additionally supports:
 
 | Action | Key |
 |---|---|
 | Feed practice ball | `Enter` |
-| Reset session | `Backspace / Delete / F12` |
+| Reset | `Backspace / Delete / F12` |
 
 ### Player 2
 
@@ -79,8 +73,6 @@ Solo mode also supports:
 | Volley | `;` |
 
 ## Installation
-
-Python 3 is required.
 
 Clone the repository:
 
@@ -102,33 +94,46 @@ Install dependencies:
 pip install -r requirements.txt
 ```
 
-Run the game:
+Run:
 
 ```bash
 python main.py
 ```
 
-## Language
+## Project Structure
 
-The interface supports:
+```text
+squash-master/
+├── main.py
+├── assets/
+├── docs/
+├── tests/
+└── squash_master/
+    ├── core/
+    ├── ai/
+    ├── modes/
+    └── ui/
+```
 
-- 中文
-- English
+The project separates shared physics and match logic from game modes and AI behaviour to keep the codebase modular and extensible.
 
-The language can be changed from the main menu or the in-game pause menu.
+## Testing
+
+Run the rule tests with:
+
+```bash
+python -m unittest discover -s tests
+```
 
 ## Current Development
 
-Squash Master is still an early playable prototype.
+Current areas of development include:
 
-Current areas for improvement include:
-
-- AI positioning and tactical decision-making
-- More realistic squash movement
-- Ball behaviour and shot tuning
-- LET / STROKE adjudication
+- improved tactical AI
+- more realistic squash ball behaviour
+- improved interference adjudication
+- additional solo training modes
 - UI and visual polish
-- Codebase refactoring and shared game systems
 
 ## Built With
 
@@ -137,4 +142,4 @@ Current areas for improvement include:
 
 ## License
 
-License information will be added in a future update.
+This project is licensed under the MIT License. See [LICENSE](LICENSE) for details.
