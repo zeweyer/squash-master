@@ -1,6 +1,10 @@
-# 壁球大师 / Squash Master
+## 壁球大师 / Squash Master
 
 A 2.5D squash game built with Python and Pygame, featuring ball physics, tactical AI, solo practice, and local multiplayer.
+
+<p align="center">
+  <img src="docs/gameplay.png" width="850" alt="Squash Master gameplay">
+</p>
 
 > **Status:** Early playable alpha
 
