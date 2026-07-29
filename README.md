@@ -1,65 +1,140 @@
 # 壁球大师 / Squash Master
 
-A 2.5D squash game prototype built with Python and Pygame.
+**Squash Master** is a 2.5D squash game built with Python and Pygame.
 
-## Modes / 模式
-- VS AI / 人机对战
-- Solo / 单人练习
-- Local 2 Player / 本地双人
+It combines continuous ball physics, squash-specific shot selection, a tactical
+rule-based opponent, solo practice, local multiplayer, scoring, and simplified
+LET/STROKE adjudication.
 
-## v18 changes
-- Unified court, player art, black squash ball, and HUD style across all modes.
-- Player locomotion is pure position translation: no running bob, jumping, sway, or tilt.
-- Forehand/backhand art changes only when a swing is triggered.
-- Global Chinese / English interface setting.
-- `Esc` or `P` opens an in-match pause menu.
-- Pause menu: Resume / Settings / Main Menu.
-- Language can also be changed from the main-menu Settings page.
-- Project renamed to **壁球大师 / Squash Master**.
+> **Status:** Work in Progress · `v0.2.0-alpha`
 
-## Run
+## Game Modes
+
+- **VS AI** — Easy / Club / Advanced rule-based opponents.
+- **Solo Practice** — free rally, serve practice, and manual ball feeds.
+- **Local 2 Player** — two players on one keyboard.
+
+## Technical Highlights
+
+### Shared ball physics
+
+The ball is simulated in continuous 3D court coordinates. Vertical motion uses
+projectile dynamics,
+
+\[
+z(t)=z_0+v_z t-rac{1}{2}gt^2,
+\]
+
+with explicit collisions against the front wall, side walls, back wall, and
+floor.
+
+### Tactical AI
+
+The AI does more than chase the ball. It:
+
+- recovers toward the T;
+- holds a rear-court receiving position during the opponent's serve;
+- predicts short-horizon ball position;
+- positions for forehand/backhand contact;
+- uses straight drives as its percentage shot;
+- can choose cross-court, boast, drop, lob, and volley based on court state.
+
+### Refactored architecture
+
+Shared game systems are no longer copied into three separate scripts.
+
+```text
+squash_master/
+├── core/
+│   ├── config.py
+│   ├── runtime.py
+│   ├── rules.py
+│   └── match_base.py
+├── ai/
+│   └── tactical.py
+├── ui/
+│   └── shared.py
+├── launcher.py
+└── modes/
+    ├── solo.py
+    ├── vs_ai.py
+    └── local_2p.py
+```
+
+See [`docs/ARCHITECTURE.md`](docs/ARCHITECTURE.md) for details.
+
+## Controls
+
+### Player 1 / Solo
+
+| Action | Key |
+|---|---|
+| Move | `W A S D` |
+| Straight | `F` |
+| Cross-court | `Shift + F` |
+| Boast | `G` |
+| Drop | `R` |
+| Lob | `T` |
+| Volley | `V` |
+| Serve | `Space` |
+| Lob Serve | `Shift + Space` |
+
+Solo-only:
+
+| Action | Key |
+|---|---|
+| Feed practice ball | `Enter` |
+| Reset session | `Backspace / Delete / F12` |
+
+### Player 2
+
+| Action | Key |
+|---|---|
+| Move | Arrow Keys |
+| Straight | `Enter` |
+| Cross-court | `Shift + Enter` |
+| Boast | `J` |
+| Drop | `K` |
+| Lob | `L` |
+| Volley | `;` |
+
+## Installation
+
 ```bash
+git clone https://github.com/zeweyer/squash-master.git
+cd squash-master
+
+python3 -m venv .venv
+source .venv/bin/activate
+
+pip install -r requirements.txt
 python main.py
 ```
 
-Reuse the existing Pygame environment if desired:
+The UI supports **中文 / English**. Use the main-menu Settings page or the
+in-match pause menu (`Esc` / `P`) to switch languages. A local `settings.json`
+is created as needed and is intentionally ignored by Git.
+
+## Tests
+
+The rules module is intentionally independent from Pygame:
+
 ```bash
-/Users/app/Downloads/squash_hit_lab_v6_tuned/.venv/bin/python main.py
+python -m unittest discover -s tests
 ```
 
+## Current Limitations
 
-## Project name
+- AI is rule-based rather than learned.
+- LET/STROKE is an automated gameplay approximation, not a complete referee model.
+- Player locomotion intentionally uses flat positional translation rather than full footwork animation.
+- Ball and shot parameters still need additional real-world tuning.
 
-- 中文：**壁球大师**
-- English: **Squash Master**
+## Built With
 
-The interface title follows the selected language.
+- Python
+- Pygame
 
+## License
 
-## v18.2 — Unified controls
-
-The human P1 control scheme is now identical in all three modes:
-
-- WASD — Move
-- F — Straight
-- Shift+F — Cross-court
-- G — Boast
-- R — Drop
-- T — Lob
-- V — Volley
-- Space — Normal serve
-- Shift+Space — Lob serve
-
-Solo-only:
-- Enter — Feed a practice ball
-- Backspace / Delete / F12 — Reset solo session
-
-
-## v18.3 — Main-menu return fix
-
-Fixed a macOS launcher issue where choosing **Main Menu / 返回主菜单**
-from the pause menu could close the entire application.
-
-The launcher window now remains alive in the background while a mode is
-running. Exiting a mode closes only that mode and returns focus to the
-existing Squash Master menu.
+See the repository `LICENSE` file if present.

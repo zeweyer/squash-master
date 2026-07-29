@@ -2,8 +2,8 @@ import json
 from pathlib import Path
 import pygame
 
-ROOT = Path(__file__).resolve().parent
-SETTINGS_PATH = ROOT / "settings.json"
+PROJECT_ROOT = Path(__file__).resolve().parents[2]
+SETTINGS_PATH = PROJECT_ROOT / "settings.json"
 DEFAULT_SETTINGS = {"language": "zh"}
 _SETTINGS = dict(DEFAULT_SETTINGS)
 

@@ -1,0 +1,20 @@
+[project]
+name = "squash-master"
+version = "0.2.0a0"
+description = "A 2.5D squash game with ball physics, tactical AI, solo practice, and local multiplayer."
+requires-python = ">=3.10"
+dependencies = [
+    "pygame>=2.5",
+]
+
+[project.scripts]
+squash-master = "squash_master.launcher:run"
+
+[tool.setuptools]
+packages = [
+    "squash_master",
+    "squash_master.core",
+    "squash_master.ai",
+    "squash_master.ui",
+    "squash_master.modes",
+]
